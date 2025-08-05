@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FlexiFunnels Styled Landing</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --primary: #6366f1;
+      --accent: #06b6d4;
+      --bg: #f9fafb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --card-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    header {
+      background: linear-gradient(to right, var(--primary), var(--accent));
+      padding: 3rem 1rem;
+      text-align: center;
+      color: white;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      font-weight: 700;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero {
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto;
+      margin-bottom: 2rem;
+    }
+
+    .countdown {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .pricing {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding: 3rem 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 2rem;
+      width: 280px;
+      box-shadow: var(--card-shadow);
+      transition: 0.3s ease;
+      border: 2px solid transparent;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent);
+    }
+
+    .badge {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: var(--accent);
+      color: white;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: bold;
+    }
+
+    .card h3 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .price {
+      font-size: 2rem;
+      color: var(--accent);
+      margin: 1rem 0;
+    }
+
+    .card ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1.5rem;
+      color: var(--muted);
+    }
+
+    .card ul li {
+      margin-bottom: 0.5rem;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      padding: 0.7rem 1.4rem;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: var(--accent);
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 2rem;
+      margin-top: 3rem;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2rem;
+      }
+      .card {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Launch Funnels Fast with FlexiFunnels</h1>
+    <p>All-in-One Platform to Build, Launch & Scale Online</p>
+  </header>
+
+  <section class="hero">
+    <h2>Lifetime Deal Ending In:</h2>
+    <div class="countdown" id="countdown">00:00:00</div>
+    <p>Build sales funnels, host courses, automate marketing – no tech skills needed.</p>
+  </section>
+
+  <section class="pricing">
+    <div class="card">
+      <span class="badge">Basic</span>
+      <h3>Starter Plan</h3>
+      <div class="price">₹999/mo</div>
+      <ul>
+        <li>Unlimited Funnels</li>
+        <li>Basic Analytics</li>
+        <li>Email Support</li>
+      </ul>
+      <a href="#" class="btn">Get Started</a>
+    </div>
+
+    <div class="card">
+      <span class="badge">Best Value</span>
+      <h3>Pro Plan</h3>
+      <div class="price">₹1999/mo</div>
+      <ul>
+        <li>All Starter Features</li>
+        <li>1-Click Upsells</li>
+        <li>Advanced Integrations</li>
+      </ul>
+      <a href="#" class="btn">Choose Pro</a>
+    </div>
+
+    <div class="card">
+      <span class="badge">Premium</span>
+      <h3>Enterprise</h3>
+      <div class="price">₹4999/mo</div>
+      <ul>
+        <li>All Pro Features</li>
+        <li>Course Hosting</li>
+        <li>Priority Support</li>
+      </ul>
+      <a href="#" class="btn">Go Enterprise</a>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 FlexiFunnels Style | Designed by Manav Dabla</p>
+  </footer>
+
+  <script>
+    function startCountdown(duration) {
+      let timer = duration, minutes, seconds;
+      const countdownEl = document.getElementById('countdown');
+      const interval = setInterval(() => {
+        minutes = parseInt(timer / 60, 10);
+        seconds = parseInt(timer % 60, 10);
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+        countdownEl.textContent = `00:${minutes}:${seconds}`;
+        if (--timer < 0) {
+          clearInterval(interval);
+          countdownEl.textContent = "Offer Expired!";
+        }
+      }, 1000);
+    }
+
+    startCountdown(60 * 5); // 5 minutes
+  </script>
+</body>
+</html>
